@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kota Nusantara</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #e9f3e4; color: #243322; }
+    .langit { background: linear-gradient(#5ab4f0, #bfe3fb); text-align: center; padding: 40px 20px 0; color: white; }
+    .langit h1 { margin: 0 0 6px; font-size: 2.4rem; text-shadow: 0 2px 4px rgba(0,0,0,0.25); }
+    .langit p { margin: 0 auto 20px; max-width: 560px; }
+    .siluet { display: flex; align-items: flex-end; justify-content: center; gap: 6px; height: 90px; }
+    .gedung { background: #2f4a5e; width: 36px; border-radius: 4px 4px 0 0; }
+    .gedung:nth-child(1) { height: 50px; } .gedung:nth-child(2) { height: 80px; }
+    .gedung:nth-child(3) { height: 60px; } .gedung:nth-child(4) { height: 90px; }
+    .gedung:nth-child(5) { height: 55px; } .gedung:nth-child(6) { height: 75px; }
+    .gedung:nth-child(7) { height: 45px; }
+    .jalan { height: 14px; background: #55585c; border-top: 3px dashed #f5d742; }
+    main { max-width: 900px; margin: 0 auto; padding: 20px; }
+    section { margin-bottom: 28px; }
+    h2 { color: #2e6b2f; border-left: 6px solid #f5a623; padding-left: 10px; }
+    .area { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .kartu-area { background: white; border-radius: 14px; padding: 18px; text-align: center; box-shadow: 0 3px 8px rgba(0,0,0,0.1); }
+    .kartu-area .ikon { font-size: 2.4rem; display: block; margin-bottom: 6px; }
+    .stats { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stat { flex: 1; min-width: 140px; background: #fff7e0; border: 2px solid #f5a623; border-radius: 12px; padding: 14px; text-align: center; }
+    .stat strong { display: block; font-size: 1.7rem; color: #c77800; }
+    .panel { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 3px 8px rgba(0,0,0,0.1); }
+    form { display: grid; gap: 12px; }
+    input, select, button { padding: 11px; font-size: 1rem; border-radius: 8px; border: 1px solid #b7c9b7; }
+    button { background: #2e6b2f; color: white; border: none; cursor: pointer; }
+    .penduduk { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .ktp { background: linear-gradient(135deg, #ffffff, #e3f1ff); border: 2px solid #5ab4f0; border-radius: 12px; padding: 14px; }
+    .ktp small { color: #5a6b7a; display: block; }
+    .ktp .nama { font-weight: bold; font-size: 1.05rem; margin: 4px 0; }
+    .ktp .kerja { display: inline-block; background: #2e6b2f; color: white; border-radius: 20px; padding: 2px 10px; font-size: 0.8rem; margin-top: 6px; }
+    footer { text-align: center; padding: 20px; color: #5a6b7a; }
+  </style>
+</head>
+<body>
+  <div class="langit">
+    <h1>Kota Nusantara</h1>
+    <p>Kota virtual milik para pengikut Instagram. Follow, jadi warga, dan bangun kota bersama.</p>
+    <div class="siluet">
+      <div class="gedung"></div><div class="gedung"></div><div class="gedung"></div>
+      <div class="gedung"></div><div class="gedung"></div><div class="gedung"></div>
+      <div class="gedung"></div>
+    </div>
+  </div>
+  <div class="jalan"></div>
+
+  <main>
+    <section>
+      <h2>Kabar Kota</h2>
+      <div class="stats">
+        <div class="stat"><strong id="jumlahWarga">0</strong>Warga</div>
+        <div class="stat"><strong id="jumlahResmi">0</strong>Warga Resmi</div>
+        <div class="stat"><strong>3</strong>Video per Minggu</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Area Kota</h2>
+      <div class="area">
+        <div class="kartu-area"><span class="ikon">🌾</span><strong>Sawah dan Kebun</strong><br>Pusat pertanian kota</div>
+        <div class="kartu-area"><span class="ikon">🏫</span><strong>Sekolah</strong><br>Tempat belajar warga</div>
+        <div class="kartu-area"><span class="ikon">🏛️</span><strong>Balai Kota</strong><br>Pemerintahan dan negara</div>
+        <div class="kartu-area"><span class="ikon">🛒</span><strong>Pasar</strong><br>Jual beli warga</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Daftar Jadi Warga Resmi</h2>
+      <div class="panel">
+        <form id="formDaftar">
+          <input type="text" id="nama" placeholder="Nama kamu" required>
+          <input type="text" id="akun" placeholder="Username Instagram, tanpa @" required>
+          <select id="pekerjaan" required>
+            <option value="">Pilih pekerjaan</option>
+            <option>Petani</option>
+            <option>Guru</option>
+            <option>Pelajar</option>
+            <option>Pedagang</option>
+            <option>Pejabat Kota</option>
+          </select>
+          <button type="submit">Daftar Jadi Warga</button>
+        </form>
+      </div>
+    </section>
+
+    <section>
+      <h2>Kartu Penduduk</h2>
+      <div class="penduduk" id="daftarWarga"></div>
+    </section>
+  </main>
+
+  <footer>Kota Nusantara, dibangun oleh warganya.</footer>
+
+  <script>
+    // Data warga disimpan sementara di browser. Tahap berikutnya diganti database sungguhan.
+    let warga = JSON.parse(localStorage.getItem('wargaNusantara') || '[]');
+
+    function tampilkan() {
+      const daftar = document.getElementById('daftarWarga');
+      daftar.innerHTML = '';
+      warga.forEach((w, i) => {
+        const kartu = document.createElement('div');
+        kartu.className = 'ktp';
+        const nomor = String(i + 1).padStart(4, '0');
+        kartu.innerHTML = '<small>No. Warga ' + nomor + '</small>' +
+          '<div class="nama"></div><small class="akun"></small>' +
+          '<span class="kerja"></span>';
+        kartu.querySelector('.nama').textContent = w.nama;
+        kartu.querySelector('.akun').textContent = '@' + w.akun;
+        kartu.querySelector('.kerja').textContent = w.pekerjaan;
+        daftar.appendChild(kartu);
+      });
+      document.getElementById('jumlahWarga').textContent = warga.length;
+      document.getElementById('jumlahResmi').textContent = warga.length;
+    }
+
+    document.getElementById('formDaftar').addEventListener('submit', function (e) {
+      e.preventDefault();
+      warga.push({
+        nama: document.getElementById('nama').value.trim(),
+        akun: document.getElementById('akun').value.trim(),
+        pekerjaan: document.getElementById('pekerjaan').value
+      });
+      localStorage.setItem('wargaNusantara', JSON.stringify(warga));
+      this.reset();
+      tampilkan();
+    });
+
+    tampilkan();
+  </script>
+</body>
+  </html>
